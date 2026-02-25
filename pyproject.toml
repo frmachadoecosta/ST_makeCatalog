@@ -1,0 +1,14 @@
+[project]
+name = "ST_makeCatalog"
+version = "0.1.0"
+dependencies = []
+
+[project.optional-dependencies]
+lint = [
+  "black==24.10.0",
+  "vulture==2.14",
+  "flake8==6.0.0",
+]
+
+[project.scripts]
+lint = "lint:main"
