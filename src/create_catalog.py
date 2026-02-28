@@ -118,9 +118,7 @@ def save_to_azure(parsed_dict: dict, filename: str = "make_catalog.json"):
         blob_client = container_client.get_blob_client(blob_path)
         blob_client.upload_blob(json_data, overwrite=True)
 
-        logging.info(
-            f"Successfully uploaded {blob_path} to Azure Blob Storage."
-        )
+        logging.info(f"Successfully uploaded {blob_path} to Azure Blob Storage.") # noqa: E501
     except Exception as e:
         logging.error(f"Failed to upload to Azure Blob Storage: {e}")
 
