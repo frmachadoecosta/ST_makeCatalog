@@ -34,8 +34,6 @@ STORAGE_ACCOUNT_KEY = os.getenv("AZURE_SA_KEY")
 CONTAINER_NAME = "scrapping"
 STORAGE_DIRECTORY = "st_makecatalog"
 
-print("Key exists:", STORAGE_ACCOUNT_KEY is not None)
-print("Key length:", len(STORAGE_ACCOUNT_KEY) if STORAGE_ACCOUNT_KEY else 0)
 
 def normalize_brand_name(name: str) -> str:
     """
@@ -120,7 +118,9 @@ def save_to_azure(parsed_dict: dict, filename: str = "make_catalog.json"):
         blob_client = container_client.get_blob_client(blob_path)
         blob_client.upload_blob(json_data, overwrite=True)
 
-        logging.info(f"Successfully uploaded {blob_path} to Azure Blob Storage.") # noqa: E501
+        logging.info(
+            f"Successfully uploaded {blob_path} to Azure Blob Storage."
+        )  # noqa: E501
     except Exception as e:
         logging.error(f"Failed to upload to Azure Blob Storage: {e}")
 
