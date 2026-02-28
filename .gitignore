@@ -2,3 +2,4 @@
 *.egg-info
 test.py
 __pycache__
+*.log

@@ -10,11 +10,12 @@ Usage:
 import subprocess
 import sys
 
+
 def main():
     """Run linting tools on given paths, or default to current directory."""
     # Paths passed in command line, default to current directory
     paths = sys.argv[1:] if len(sys.argv) > 1 else ["."]
-    
+
     tools = [
         ["black"] + paths,
         ["flake8"] + paths,

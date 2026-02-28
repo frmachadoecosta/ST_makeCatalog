@@ -1,7 +1,9 @@
 [project]
 name = "ST_makeCatalog"
 version = "0.1.0"
-dependencies = []
+dependencies = [
+  "playwright>=1.42",
+]
 
 [project.optional-dependencies]
 lint = [
