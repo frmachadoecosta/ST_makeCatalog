@@ -6,7 +6,7 @@ pool:
   vmImage: 'ubuntu-22.04'
 
 variables:
-  STORAGE_ACCOUNT_KEY: $(AZURE_SA_KEY)  # Secret variable in Azure DevOps
+  STORAGE_ACCOUNT_KEY: "$(AZURE_SA_KEY)"  # Secret variable in Azure DevOps
 
 steps:
 - task: UsePythonVersion@0
