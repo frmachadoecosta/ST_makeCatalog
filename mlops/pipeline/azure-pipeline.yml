@@ -2,7 +2,10 @@ trigger:
 - main
 
 pool:
+  name: Azure Pipelines
   vmImage: 'ubuntu-latest'
+  demands:
+    - Agent.Version -gt 2.182.1
 
 variables:
   STORAGE_ACCOUNT_KEY: $(AZURE_SA_KEY)  # Secret variable in Azure DevOps
