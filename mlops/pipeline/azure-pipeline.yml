@@ -1,6 +1,14 @@
 trigger:
 - main
 
+schedules:
+- cron: "0 3 * * 0"
+  displayName: Weekly run
+  branches:
+    include:
+    - main
+  always: true
+
 pool:
   name: Azure Pipelines
   vmImage: 'ubuntu-22.04'
