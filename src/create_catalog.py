@@ -34,6 +34,8 @@ STORAGE_ACCOUNT_KEY = os.getenv("AZURE_SA_KEY")
 CONTAINER_NAME = "scrapping"
 STORAGE_DIRECTORY = "st_makecatalog"
 
+print("Key exists:", STORAGE_ACCOUNT_KEY is not None)
+print("Key length:", len(STORAGE_ACCOUNT_KEY) if STORAGE_ACCOUNT_KEY else 0)
 
 def normalize_brand_name(name: str) -> str:
     """
