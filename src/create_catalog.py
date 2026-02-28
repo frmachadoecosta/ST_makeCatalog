@@ -108,7 +108,7 @@ def save_to_azure(parsed_dict: dict, filename: str = "make_catalog.json"):
             container_client.create_container()
 
         # Create a folder with the current date
-        current_date = datetime.now().strftime("%Y%m%d")
+        current_date = datetime.now().strftime("%Y%m%d%H%M")
         blob_path = f"{STORAGE_DIRECTORY}/{current_date}/{filename}"
 
         # Convert the dictionary to JSON
@@ -120,7 +120,7 @@ def save_to_azure(parsed_dict: dict, filename: str = "make_catalog.json"):
 
         logging.info(
             f"Successfully uploaded {blob_path} to Azure Blob Storage."
-        )  # noqa: E501
+        )
     except Exception as e:
         logging.error(f"Failed to upload to Azure Blob Storage: {e}")
 
