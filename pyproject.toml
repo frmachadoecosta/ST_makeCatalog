@@ -6,7 +6,7 @@ authors = [
     {name = "Francisco Machado e Costa",email = "frmachadoecosta@gmail.com"}
 ]
 readme = "README.md"
-requires-python = "=3.11"
+requires-python = ">=3.11,<3.12"
 dependencies = [
     "playwright==1.58",
     "azure-storage-blob==12.28",
