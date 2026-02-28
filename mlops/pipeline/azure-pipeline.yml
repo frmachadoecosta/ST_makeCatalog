@@ -8,7 +8,7 @@ variables:
   STORAGE_ACCOUNT_KEY: $(AZURE_SA_KEY)  # Secret variable in Azure DevOps
 
 steps:
-- task: UsePythonVersion@1
+- task: UsePythonVersion@0
   displayName: 'Set Python Version'
   inputs:
     versionSpec: '3.11'
