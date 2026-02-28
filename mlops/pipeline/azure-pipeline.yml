@@ -5,9 +5,6 @@ pool:
   name: Azure Pipelines
   vmImage: 'ubuntu-22.04'
 
-variables:
-  STORAGE_ACCOUNT_KEY: "$(AZURE_SA_KEY)"  # Secret variable in Azure DevOps
-
 steps:
 - task: UsePythonVersion@0
   displayName: 'Set Python Version'
@@ -46,4 +43,4 @@ steps:
     python src/create_catalog.py
   displayName: 'Run Python Script'
   env:
-    AZURE_SA_KEY: $(STORAGE_ACCOUNT_KEY)
+    AZURE_SA_KEY: $(AZURE_SA_KEY)
