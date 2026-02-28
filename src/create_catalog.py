@@ -2,7 +2,7 @@
 Script to access Standvirtual, collect available cars from initial page
 and place information in Azure Sotorage account
 """
-import base64
+
 from datetime import datetime
 import json
 import logging
@@ -30,7 +30,7 @@ logging.getLogger("azure").setLevel(logging.WARNING)
 WEBSITE = "https://www.standvirtual.com"
 # Azure details
 STORAGE_ACCOUNT_NAME = "devfmc0001"
-STORAGE_ACCOUNT_KEY = base64.b64decode(os.getenv("AZURE_SA_KEY").decode('utf-8')) # noqa: E501
+STORAGE_ACCOUNT_KEY = os.getenv("AZURE_SA_KEY")
 CONTAINER_NAME = "scrapping"
 STORAGE_DIRECTORY = "st_makecatalog"
 
