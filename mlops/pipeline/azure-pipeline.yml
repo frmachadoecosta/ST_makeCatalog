@@ -1,0 +1,48 @@
+trigger:
+- main
+
+pool:
+  vmImage: 'ubuntu-latest'
+
+variables:
+  STORAGE_ACCOUNT_KEY: $(AZURE_SA_KEY)  # Secret variable in Azure DevOps
+
+steps:
+- task: UsePythonVersion@1
+  displayName: 'Set Python Version'
+  inputs:
+    versionSpec: '3.11'
+    addToPath: true
+
+- script: |
+    sudo apt-get update && sudo apt-get install -y \
+      wget \
+      libnss3 \
+      libatk1.0-0 \
+      libatk-bridge2.0-0 \
+      libcups2 \
+      libxcomposite1 \
+      libxrandr2 \
+      libxdamage1 \
+      libxkbcommon0 \
+      libgbm1 \
+      libpango-1.0-0 \
+      libasound2 \
+      libgtk-3-0 \
+      libxshmfence1
+  displayName: 'Install System Dependencies for Playwright'
+
+- script: |
+    python -m venv .venv
+    source .venv/bin/activate
+    pip install poetry
+    poetry install --only main --no-root
+    poetry run playwright install --with-deps
+  displayName: 'Set up Python Environment'
+
+- script: |
+    source .venv/bin/activate
+    python src/create_catalog.py
+  displayName: 'Run Python Script'
+  env:
+    AZURE_SA_KEY: $(STORAGE_ACCOUNT_KEY)
