@@ -43,4 +43,4 @@ steps:
     python src/create_catalog.py
   displayName: 'Run Python Script'
   env:
-    AZURE_SA_KEY: $(AZURE_SA_KEY)
+    AZURE_SA_KEY: "$(AZURE_SA_KEY)"
